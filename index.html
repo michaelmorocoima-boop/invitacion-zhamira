@@ -279,7 +279,7 @@
 
     .details-grid {
       display: grid;
-      grid-template-columns: 1fr 1px 1fr;
+      grid-template-columns: 0.82fr 1px 1.18fr;
       align-items: center;
       gap: 10px;
       margin-bottom: 14px;
@@ -306,6 +306,18 @@
       font-weight: 700;
       line-height: 1.05;
       color: var(--ink-main);
+    }
+
+    .detail-time {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--ink-main);
+    }
+
+    .detail-time .time-part {
+      white-space: nowrap;
     }
 
     .detail-sub {
@@ -974,8 +986,9 @@
         <div class="details-sep" aria-hidden="true"></div>
         <div>
           <div class="detail-label">Hora</div>
-          <div class="detail-big" id="txt-hora">10:30</div>
-          <div class="detail-sub" id="txt-ampm">AM</div>
+          <div class="detail-time" id="txt-hora-rango">
+            <span class="time-part" id="txt-hora">10:30 AM</span> - <span class="time-part" id="txt-ampm">06:30 PM</span>
+          </div>
         </div>
       </div>
 
@@ -1127,13 +1140,13 @@
       // Fecha y hora del evento en formato ISO (AAAA-MM-DDTHH:MM:SS-04:00)
       // -04:00 corresponde a Venezuela / Caribe. Ajusta si estás en otro país.
       fechaISO: "2026-12-20T10:30:00-04:00",
-      duracionHoras: 4,
+      duracionHoras: 8,
 
       // Textos visibles de fecha y hora
       dia: "20",
       mes: "de diciembre",
-      hora: "10:30",
-      ampm: "AM",
+      hora: "10:30 AM",
+      ampm: "06:30 PM",
 
       // Ubicación
       lugar: "Finca Doña Eunice",
