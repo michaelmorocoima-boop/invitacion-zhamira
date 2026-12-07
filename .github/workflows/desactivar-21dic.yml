@@ -1,0 +1,53 @@
+name: Desactivar invitación después del 20 de diciembre
+
+on:
+  schedule:
+    # 21 de diciembre a las 04:00 UTC (12:00 AM hora Venezuela)
+    - cron: '0 4 21 12 *'
+    # Respaldo el 22 de diciembre por si hay demora en el programador
+    - cron: '0 8 22 12 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  expire-invitation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verificar fecha y eliminar archivos de la invitación
+        run: |
+          TODAY=$(date -u +%Y%m%d)
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ "$TODAY" -lt "20261221" ]; then
+            echo "Aún no es 21 de diciembre de 2026 ($TODAY). Saliendo sin cambios."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git rm -rf --ignore-unmatch index.html images audio .nojekyll
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Eliminar invitación automáticamente (21 de diciembre de 2026)"
+            git push
+          else
+            echo "Los archivos de la invitación ya fueron eliminados."
+          fi
+
+      - name: Desactivar sitio de GitHub Pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TODAY=$(date -u +%Y%m%d)
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ "$TODAY" -lt "20261221" ]; then
+            exit 0
+          fi
+          curl -sS -X DELETE \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages" || true
