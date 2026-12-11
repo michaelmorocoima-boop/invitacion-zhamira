@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <title>1er Añito de Zhamira · Bosque de Hadas</title>
-  <meta name="description" content="En lo profundo de un bosque encantado nació una pequeña hada. David & Rosymar te invitan al 1er añito de Zhamira el domingo 20 de diciembre en Finca Doña Eunice." />
+  <meta name="description" content="En lo profundo de un bosque encantado nació una pequeña hada. Mi familia te invita al 1er añito de Zhamira el domingo 20 de diciembre en Finca Doña Eunice." />
 
   <!-- Vista previa optimizada para compartir por WhatsApp y redes -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="1er Añito de Zhamira · Bosque Encantado" />
-  <meta property="og:description" content="David & Rosymar te invitan a celebrar el primer añito de Zhamira este domingo 20 de diciembre. Toca para ver fecha, ubicación y confirmar asistencia." />
+  <meta property="og:description" content="Mi familia te invita a celebrar el primer añito de Zhamira este domingo 20 de diciembre. Toca para ver fecha, ubicación y confirmar asistencia." />
   <meta property="og:url" content="https://michaelmorocoima-boop.github.io/invitacion-zhamira/" />
   <meta property="og:image" content="https://michaelmorocoima-boop.github.io/invitacion-zhamira/images/hada-bosque.jpg" />
 
@@ -1416,16 +1416,11 @@
       </div>
     </section>
 
-    <!-- 4. MIS PAPITOS: DAVID & ROSYMAR -->
-    <section class="parents-section" aria-label="Padres de Zhamira">
-      <div class="parents-label">
-        <span class="spark">✦</span>
-        <span>Mis Papitos</span>
-        <span class="spark">✦</span>
-      </div>
-      <div class="parents-names" id="txt-papitos">David &amp; Rosymar</div>
+    <!-- 4. MI FAMILIA -->
+    <section class="parents-section" aria-label="Familia de Zhamira">
+      <div class="parents-names" id="txt-papitos">Mi Familia</div>
       <p class="parents-copy" id="txt-frase-papitos">
-        Están preparando una celebración muy especial y yo quiero que seas parte de ella.
+        Está preparando una celebración muy especial y yo quiero que seas parte de ella.
       </p>
       <p class="parents-cta">¡Ven a celebrar conmigo!</p>
     </section>
@@ -1616,11 +1611,11 @@
        ========================================================================= */
     const CONFIG = {
       nombre: "Zhamira",
-      papitos: "David & Rosymar",
+      papitos: "Mi Familia",
       versiculo: "Por esta niña oraba, y Jehová me dio lo que le pedí.",
       versiculoCita: "(1 Samuel 1:27)",
       poema: "En lo profundo de un bosque encantado, donde brillan las luciérnagas y canta el viento, nació una pequeña hada.",
-      frasePapitos: "Están preparando una celebración muy especial y yo quiero que seas parte de ella.",
+      frasePapitos: "Está preparando una celebración muy especial y yo quiero que seas parte de ella.",
 
       // Foto opcional de Zhamira dentro del arco central (ej: "images/zhamira.jpg")
       // Si se deja vacío "", muestra el emblema mágico del Primer Añito
@@ -1646,7 +1641,7 @@
 
       // WhatsApp en formato internacional (sin '+' ni '0' inicial)
       whatsappNumero: "584141888883",
-      whatsappMensaje: "¡Hola David y Rosymar! Con mucha alegría confirmo mi asistencia al 1er añito de Zhamira.",
+      whatsappMensaje: "¡Hola! Con mucha alegría confirmo mi asistencia al 1er añito de Zhamira.",
 
       // Nota opcional de vestimenta
       vestimenta: "Sugerencia: tonos pastel o ropa cómoda",
@@ -1816,7 +1811,7 @@
         `DTSTART:${fmt(start)}`,
         `DTEND:${fmt(end)}`,
         `SUMMARY:1er Añito de ${CONFIG.nombre} (Bosque de Hadas)`,
-        `DESCRIPTION:${CONFIG.papitos} te invitan al 1er añito de ${CONFIG.nombre}.`,
+        `DESCRIPTION:${CONFIG.papitos} te invita al 1er añito de ${CONFIG.nombre}.`,
         `LOCATION:${CONFIG.lugar} - ${CONFIG.lugarDetalle}`,
         "END:VEVENT",
         "END:VCALENDAR"
