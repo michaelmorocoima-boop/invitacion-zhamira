@@ -1713,7 +1713,10 @@
       </div>
     </section>
 
-    <p class="dress-note" id="txt-vestimenta">Sugerencia: tonos pastel o ropa cómoda</p>
+    <div class="dress-note" id="txt-vestimenta">
+      <div>Sugerencia: tonos pastel o ropa cómoda</div>
+      <div>Los niños podrán llevar ropa de baño para piscina.</div>
+    </div>
 
     <div class="footer-artwork-wrap">
       <img
@@ -1788,8 +1791,9 @@
       whatsappNumero: "584141888883",
       whatsappMensaje: "¡Hola! Con mucha alegría confirmo mi asistencia al 1er añito de Zhamira.",
 
-      // Nota opcional de vestimenta
+      // Nota opcional de vestimenta y sugerencias
       vestimenta: "Sugerencia: tonos pastel o ropa cómoda",
+      sugerenciaPiscina: "Los niños podrán llevar ropa de baño para piscina.",
 
       // Mensaje de Regalos
       regalosTitulo: "Un detalle mágico",
@@ -1834,8 +1838,9 @@
     }
 
     const dressEl = document.getElementById("txt-vestimenta");
-    if (CONFIG.vestimenta && CONFIG.vestimenta.trim()) {
-      dressEl.textContent = CONFIG.vestimenta;
+    const dressLines = [CONFIG.vestimenta, CONFIG.sugerenciaPiscina].filter(v => v && v.trim());
+    if (dressLines.length) {
+      dressEl.innerHTML = dressLines.map(line => `<div>${line}</div>`).join("");
     } else {
       dressEl.style.display = "none";
     }
