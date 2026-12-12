@@ -11,7 +11,7 @@
   <meta property="og:title" content="1er Añito de Zhamira · Bosque Encantado" />
   <meta property="og:description" content="Mi familia te invita a celebrar el primer añito de Zhamira este domingo 20 de diciembre. Toca para ver fecha, ubicación y confirmar asistencia." />
   <meta property="og:url" content="https://michaelmorocoima-boop.github.io/invitacion-zhamira/" />
-  <meta property="og:image" content="https://michaelmorocoima-boop.github.io/invitacion-zhamira/images/hada-bosque.jpg" />
+  <meta property="og:image" content="https://michaelmorocoima-boop.github.io/invitacion-zhamira/images/hada-medallon.png" />
 
   <!-- Tipografías de cuento de hadas -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -144,45 +144,172 @@
     }
 
     /* =========================================================================
-       1. HERO ENCANTADO (Casita de hongo + Hadita + Número 1 con corona)
+       1. HERO ENCANTADO (Medallón Floral Animado de Hadita + Número 1 con corona)
        ========================================================================= */
     .hero-scene {
       position: relative;
-      margin: -6px -4px 4px;
-      padding-top: 6px;
+      margin: 4px -4px 14px;
+      padding: 12px 0 8px;
       z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-medallion-stage {
+      position: relative;
+      width: min(295px, 78vw);
+      height: min(295px, 78vw);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Halo rosado-dorado pulsante detrás del medallón */
+    .hero-medallion-glow {
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 200, 220, 0.62) 0%, rgba(235, 216, 174, 0.35) 54%, transparent 74%);
+      filter: blur(12px);
+      pointer-events: none;
+      animation: heroGlowPulse 4.6s ease-in-out infinite;
+    }
+
+    /* Aro dorado punteado girando suavemente con estrellas orbitales */
+    .hero-medallion-ring {
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(207, 169, 98, 0.55);
+      pointer-events: none;
+      animation: heroRingSpin 26s linear infinite;
+    }
+
+    .hero-orbit-star {
+      position: absolute;
+      font-size: 0.9rem;
+      color: var(--gold);
+      text-shadow: 0 0 8px rgba(235, 216, 174, 0.95);
+      animation: heroStarTwinkle 2.4s ease-in-out infinite;
+    }
+
+    .hero-orbit-star.s1 { top: -9px; left: 50%; transform: translateX(-50%); }
+    .hero-orbit-star.s2 { bottom: -9px; left: 50%; transform: translateX(-50%); animation-delay: 0.8s; color: var(--pink-mid); }
+    .hero-orbit-star.s3 { top: 50%; left: -8px; transform: translateY(-50%); animation-delay: 1.5s; font-size: 0.75rem; }
+    .hero-orbit-star.s4 { top: 50%; right: -8px; transform: translateY(-50%); animation-delay: 0.4s; font-size: 0.75rem; color: var(--pink-mid); }
+
+    /* Medallón circular flotando con brillo mágico diagonal */
+    .hero-medallion-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 18px 40px rgba(201, 108, 149, 0.22),
+        0 0 0 1.5px rgba(235, 175, 198, 0.55),
+        inset 0 0 18px rgba(255, 255, 255, 0.5);
+      animation: heroMedallionFloat 5.2s ease-in-out infinite;
+      will-change: transform;
     }
 
     .hero-artwork {
       width: 100%;
-      max-width: min(320px, 82vw);
-      height: auto;
+      height: 100%;
+      object-fit: cover;
       display: block;
-      margin: 0 auto;
-      mix-blend-mode: multiply;
+      animation: heroFairyBreathe 6.5s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    /* Destello de luz mágica recorriendo el medallón */
+    .hero-medallion-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.48) 50%, transparent 70%);
+      transform: translateX(-130%);
+      pointer-events: none;
+      animation: heroSheenSweep 5.5s ease-in-out infinite;
+    }
+
+    /* Chispitas mágicas titilando alrededor de la hadita */
+    .hero-twinkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #f5d88e 48%, transparent 75%);
+      pointer-events: none;
+      z-index: 4;
+      animation: heroTwinklePop 2.8s ease-in-out infinite;
+    }
+
+    .hero-twinkle.t1 { top: 22%; left: 18%; animation-delay: 0s; }
+    .hero-twinkle.t2 { top: 34%; right: 16%; animation-delay: 0.9s; width: 10px; height: 10px; }
+    .hero-twinkle.t3 { bottom: 26%; left: 24%; animation-delay: 1.6s; width: 7px; height: 7px; }
+    .hero-twinkle.t4 { bottom: 22%; right: 24%; animation-delay: 2.1s; width: 9px; height: 9px; }
+
+    @keyframes heroMedallionFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1.2deg); }
+      50% { transform: translateY(-9px) rotate(1.2deg); }
+    }
+
+    @keyframes heroFairyBreathe {
+      0%, 100% { transform: scale(1.01); }
+      50% { transform: scale(1.055); }
+    }
+
+    @keyframes heroGlowPulse {
+      0%, 100% { opacity: 0.65; transform: scale(0.97); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+
+    @keyframes heroRingSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes heroStarTwinkle {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes heroSheenSweep {
+      0%, 58% { transform: translateX(-135%); opacity: 0; }
+      68% { opacity: 0.9; }
+      100% { transform: translateX(135%); opacity: 0; }
+    }
+
+    @keyframes heroTwinklePop {
+      0%, 100% { transform: scale(0.35); opacity: 0; }
+      50% { transform: scale(1.25); opacity: 0.95; }
     }
 
     .hero-butterfly {
       position: absolute;
       top: 4px;
-      right: 12px;
-      width: 66px;
+      right: 6px;
+      width: 64px;
       height: auto;
       pointer-events: none;
-      z-index: 3;
+      z-index: 5;
       animation: flutterSoft 4.2s ease-in-out infinite;
-      filter: drop-shadow(0 4px 10px rgba(201, 108, 149, 0.16));
+      filter: drop-shadow(0 4px 10px rgba(201, 108, 149, 0.18));
     }
 
     .hero-one-badge {
       position: absolute;
-      right: 14px;
-      bottom: 18px;
+      right: 10px;
+      bottom: 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      z-index: 4;
+      z-index: 6;
       pointer-events: none;
+      animation: gentleFloat 4.2s ease-in-out 0.6s infinite;
     }
 
     .hero-crown {
@@ -202,7 +329,7 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 4px 8px rgba(201, 108, 149, 0.28));
+      filter: drop-shadow(0 4px 8px rgba(201, 108, 149, 0.32));
     }
 
     /* Versículo y Poema */
@@ -1315,6 +1442,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       .sparkle, .hero-butterfly, .date-butterfly, .rsvp-butterfly,
+      .hero-medallion-wrap, .hero-medallion-glow, .hero-medallion-ring,
+      .hero-medallion-sheen, .hero-orbit-star, .hero-twinkle, .hero-artwork, .hero-one-badge,
       .arch-fairy-left, .countdown-fairy, .reception-fairy, .welcome-fairy,
       .invitation-card, .welcome-open-btn, .music-bars span {
         animation: none !important;
@@ -1361,15 +1490,31 @@
   <div class="sparkles-layer" id="sparkles" aria-hidden="true"></div>
 
   <main class="invitation-card">
-    <!-- 1. HERO: CASITA DE HONGO + HADITA + MARIPOSA + NÚMERO 1 CON CORONA -->
+    <!-- 1. HERO: MEDALLÓN FLORAL ANIMADO DE HADITA + MARIPOSA + NÚMERO 1 CON CORONA -->
     <section class="hero-scene" aria-label="Ilustración principal Bosque Encantado">
       <img src="images/mariposa-rosa.png" alt="" class="hero-butterfly" aria-hidden="true" />
-      <img
-        src="images/hada-bosque.jpg?v=2"
-        alt="Hadita en acuarela volando sobre una casita de hongos encantada"
-        class="hero-artwork"
-        loading="eager"
-      />
+      <div class="hero-medallion-stage">
+        <div class="hero-medallion-glow" aria-hidden="true"></div>
+        <div class="hero-medallion-ring" aria-hidden="true">
+          <span class="hero-orbit-star s1">✦</span>
+          <span class="hero-orbit-star s2">✦</span>
+          <span class="hero-orbit-star s3">✧</span>
+          <span class="hero-orbit-star s4">✧</span>
+        </div>
+        <div class="hero-medallion-wrap">
+          <img
+            src="images/hada-medallon.png?v=1"
+            alt="Hadita volando en acuarela rodeada de flores rosadas y mariposas"
+            class="hero-artwork"
+            loading="eager"
+          />
+          <div class="hero-medallion-sheen" aria-hidden="true"></div>
+          <span class="hero-twinkle t1" aria-hidden="true"></span>
+          <span class="hero-twinkle t2" aria-hidden="true"></span>
+          <span class="hero-twinkle t3" aria-hidden="true"></span>
+          <span class="hero-twinkle t4" aria-hidden="true"></span>
+        </div>
+      </div>
       <div class="hero-one-badge" aria-label="Primer añito">
         <svg class="hero-crown" viewBox="0 0 40 26" fill="none" aria-hidden="true">
           <path d="M4 22L2 7L12 14L20 3L28 14L38 7L36 22H4Z" fill="#DFBA6A" stroke="#B68B3C" stroke-width="1.6" stroke-linejoin="round"/>
